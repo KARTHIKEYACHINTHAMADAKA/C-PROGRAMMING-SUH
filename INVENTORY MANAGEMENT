@@ -2,12 +2,6 @@
 
 #define MAX 5
 
-// Function to clear the input buffer (fixes skipped inputs)
-void clear_input_buffer() {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
-
 int main() 
 {
     int ids[MAX];
@@ -24,7 +18,6 @@ int main()
 
     do 
     {
-        // Print Menu
         printf("\n====================================================\n");
         printf("               PRODUCT INVENTORY SYSTEM             \n");
         printf("====================================================\n");
@@ -34,10 +27,8 @@ int main()
         printf("4. Update Quantity\n");
         printf("5. Exit\n");
         printf("====================================================\n");
-        
         printf("Enter your choice (1-5): ");
         scanf("%d", &choice);
-        clear_input_buffer(); // Clear buffer after reading choice
 
         switch (choice) 
         {
@@ -51,19 +42,15 @@ int main()
                 {
                     printf("Enter Product ID: ");
                     scanf("%d", &ids[count]);
-                    clear_input_buffer(); // Fix: clears leftover characters from ID input
                     
                     printf("Enter Product Name: ");
                     scanf(" %19[^\n]", names[count]);
-                    clear_input_buffer(); // Fix: clears the newline left by the string input
                     
                     printf("Enter Product Price: ");
                     scanf("%f", &prices[count]);
-                    clear_input_buffer(); 
                     
                     printf("Enter Product Quantity: ");
                     scanf("%d", &quantities[count]);
-                    clear_input_buffer(); 
                     
                     count++;
                     printf("\nProduct added successfully!\n");
@@ -80,7 +67,6 @@ int main()
                 {
                     printf("Enter Product ID to search: ");
                     scanf("%d", &id);
-                    clear_input_buffer(); 
                     
                     pos = -1; // -1 = not found yet
                     
@@ -138,7 +124,6 @@ int main()
                 {
                     printf("Enter Product ID to update: ");
                     scanf("%d", &id);
-                    clear_input_buffer(); 
                     
                     // same search loop as Case 2 (finds pos)
                     pos = -1;
@@ -159,7 +144,6 @@ int main()
                         printf("Current Quantity: %d\n", quantities[pos]);
                         printf("Enter New Quantity: ");
                         scanf("%d", &newQty);
-                        clear_input_buffer(); 
                         
                         quantities[pos] = newQty;  // only quantity changes
                         printf("\nQuantity updated successfully!\n");
